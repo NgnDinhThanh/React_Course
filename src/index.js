@@ -1,17 +1,32 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import Person from "./Components/Person";
+import Players from "./Components/Players";
+import Garage from "./Components/CarList";
+import ListExample from "./Components/List";
+import KeyedExample from "./Components/Key";
+import MyForm from "./Components/Form";
+import LoadingPage from "./Components/LoadingPage";
+import UserList from "./Components/UserListLoadingPage";
+import ErrorThrower from "./Components/ErrorThrower";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+function Persons(props) {
+  return (
+    <h1>
+      My name is {props.name}, and my age is {props.age}
+    </h1>
+  );
+}
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+function Name() {
+  const myobj = { name: "ThanhND", age: 23 };
+  return (
+    <>
+      <h1>I lived in Viet Nam</h1>
+      <Persons name={myobj.name} age={myobj.age} />
+    </>
+  );
+}
+const cars = ["Toyota", "Honda", "Ford"];
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<ErrorThrower />);
